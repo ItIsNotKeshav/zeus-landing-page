@@ -7,23 +7,72 @@ export const $ = (selector, el = document) => el.querySelector(selector);
 export const $$ = (selector, el = document) => [...el.querySelectorAll(selector)];
 document.documentElement.classList.add("js");
 
-// Headlines arrive a word at a time, each rising out of a blur.
+// Headlines arrive a word at a time, each rising out of a blur. Words inside
+// <em> keep their italic.
 let wordIndex = 0;
 for (const node of $$("[data-words]")) {
   const lines = node.querySelectorAll(".line").length ? $$(".line", node) : [node];
   for (const line of lines) {
-    const words = line.textContent.trim().split(/\s+/);
+    const tokens = [];
+    for (const child of [...line.childNodes]) {
+      const em = child.nodeName === "EM";
+      for (const word of child.textContent.split(/(\s+)/)) if (word) tokens.push({ word, em });
+    }
     line.textContent = "";
-    words.forEach((word, i) => {
+    for (const { word, em } of tokens) {
+      if (/^\s+$/.test(word)) {
+        line.append(" ");
+        continue;
+      }
       const span = document.createElement("span");
-      span.className = "word";
+      span.className = em ? "word is-em" : "word";
       span.style.setProperty("--w", String(wordIndex++));
       span.textContent = word;
       line.append(span);
-      if (i < words.length - 1) line.append(" ");
-    });
+    }
   }
 }
+
+// Dark or Light: follows the system until the switch is used, then remembers.
+const root = document.documentElement;
+const lightScheme = matchMedia("(prefers-color-scheme: light)");
+const storedMode = () => {
+  try {
+    return localStorage.getItem("zeus-site-mode");
+  } catch {
+    return null;
+  }
+};
+function setMode(mode, { animate = false } = {}) {
+  if (animate && !reduced) {
+    root.classList.add("is-switching");
+    setTimeout(() => root.classList.remove("is-switching"), 500);
+  }
+  root.dataset.mode = mode;
+  for (const b of $$("[data-mode-switch]")) b.setAttribute("aria-label", mode === "dark" ? "Switch to Light" : "Switch to Dark");
+  for (const img of $$("img[data-light]")) {
+    const src = img.dataset[mode];
+    if (img.getAttribute("src") === src) continue;
+    if (animate && !reduced) {
+      img.animate([{ opacity: 1 }, { opacity: 0.2 }, { opacity: 1 }], { duration: 500, easing: "cubic-bezier(.2,0,0,1)" });
+      setTimeout(() => (img.src = src), 220);
+    } else img.src = src;
+  }
+  document.dispatchEvent(new CustomEvent("zeus-mode", { detail: mode }));
+}
+setMode(root.dataset.mode === "light" ? "light" : "dark");
+for (const b of $$("[data-mode-switch]")) {
+  b.addEventListener("click", () => {
+    const next = root.dataset.mode === "light" ? "dark" : "light";
+    try {
+      localStorage.setItem("zeus-site-mode", next);
+    } catch {}
+    setMode(next, { animate: true });
+  });
+}
+lightScheme.addEventListener("change", (e) => {
+  if (!storedMode()) setMode(e.matches ? "light" : "dark", { animate: true });
+});
 
 // The nav: transparent at the top, frosted once the page moves, out of the
 // way while you read down and back the moment you scroll up.
@@ -53,20 +102,110 @@ const reveal = new IntersectionObserver(
 );
 for (const node of $$(".reveal, .is-said, .get")) reveal.observe(node);
 
+// Lightning, from the old site's storm: every few seconds a jagged bolt is
+// drawn into a field, flickers, and lights the whole field for a moment.
+// Sizes are in cells. `lane(c, r)` picks where it starts, `ground(x, c, r)`
+// where it stops.
+function makeStorm({ every = [5, 10], lane, ground }) {
+  let mask = null;
+  let born = -10;
+  let next = 1.8 + Math.random() * 2.5;
+  let level = 0;
+  let cols = 0;
+  function build(c, r) {
+    mask = new Float32Array(c * r);
+    const put = (x, y, v) => {
+      x = Math.round(x);
+      y = Math.round(y);
+      if (x < 0 || y < 0 || x >= c || y >= r) return;
+      const i = y * c + x;
+      if (mask[i] < v) mask[i] = v;
+    };
+    const line = (x0, y0, x1, y1, w) => {
+      const steps = Math.ceil(Math.max(Math.abs(x1 - x0), Math.abs(y1 - y0), 1));
+      for (let k = 0; k <= steps; k++) {
+        const x = x0 + ((x1 - x0) * k) / steps;
+        const y = y0 + ((y1 - y0) * k) / steps;
+        put(x, y, 1);
+        for (let d = 1; d <= w + 2; d++) {
+          const v = d <= w ? 0.9 : 0.42 / (d - w);
+          put(x - d, y, v);
+          put(x + d, y, v);
+        }
+      }
+    };
+    const walk = (x, y, drift, stop, w, depth) => {
+      while (y < stop) {
+        const nx = x + drift + (Math.random() - 0.5) * 5;
+        const ny = y + 1.5 + Math.random() * 2.5;
+        line(x, y, nx, ny, w);
+        if (depth < 2 && Math.random() < 0.07) {
+          const side = Math.random() < 0.5 ? -1 : 1;
+          walk(nx, ny, side * (0.8 + Math.random()), Math.min(stop, ny + (stop - ny) * (0.2 + Math.random() * 0.35)), Math.max(0, w - 1), depth + 1);
+        }
+        x = nx;
+        y = ny;
+      }
+    };
+    const x0 = lane(c, r);
+    walk(x0, 0, (Math.random() - 0.5) * 0.6, ground(x0, c, r), 1, 0);
+  }
+  return {
+    // Called once per frame, before the cells are shaded.
+    update(c, r, t) {
+      if (reduced) return;
+      if (!mask || cols !== c * r) {
+        cols = c * r;
+        mask = null;
+      }
+      if (t >= next) {
+        born = t;
+        next = t + every[0] + Math.random() * (every[1] - every[0]);
+        build(c, r);
+      }
+      const a = t - born;
+      // On, a quick dark beat, back on, then fading out.
+      level = a < 0.12 ? 1 : a < 0.2 ? 0.12 : a < 0.6 ? 1 - ((a - 0.2) / 0.4) * 0.45 : a < 1.1 ? 0.55 * (1 - (a - 0.6) / 0.5) : 0;
+      if (!level) mask = mask && a > 1.2 ? null : mask;
+    },
+    bolt: (x, y, c) => (level && mask ? mask[y * c + x] * level : 0),
+    get flash() {
+      return level * 0.2;
+    },
+  };
+}
+const heroStorm = makeStorm({
+  every: [6, 11],
+  // Down a side of the window, where it can be seen.
+  lane: (c) => (Math.random() < 0.5 ? c * (0.015 + Math.random() * 0.03) : c * (0.955 + Math.random() * 0.03)),
+  ground: (x, c, r) => r * (0.45 + Math.random() * 0.4),
+});
+const planetStorm = makeStorm({
+  every: [4.5, 9],
+  // Beside the card, down onto the planet.
+  lane: (c) => c * (Math.random() < 0.5 ? 0.14 + Math.random() * 0.16 : 0.7 + Math.random() * 0.16),
+  ground: (x, c, r) => {
+    const { R, cx, cy } = planetGeometry(c, r);
+    const dx = x - cx;
+    return Math.abs(dx) < R ? cy - Math.sqrt(R * R - dx * dx) : r;
+  },
+});
+
 // The dither fields, by kind. Each draws from the page's one noise.
 const SHADES = {
   hero: {
     cell: 3,
     fps: 12,
     shade: (x, y, c, r, t) => {
+      if (x === 0 && y === 0) heroStorm.update(c, r, t);
       // Soft clouds, broken into a mosaic of blocks of different density.
       const bx = Math.floor(x / 8) * 8;
       const by = Math.floor(y / 8) * 8;
       const n = 0.5 * fbm(x * 0.028 + t * 0.05, y * 0.04 - t * 0.025) + 0.5 * fbm(bx * 0.03 + 40 + t * 0.04, by * 0.045);
       const lift = 0.1 * (1 - y / r);
-      return smooth(0.34, 0.78, n + lift) * 0.98;
+      return Math.max(smooth(0.34, 0.78, n + lift) * 0.98 + heroStorm.flash, heroStorm.bolt(x, y, c));
     },
-    alpha: (v) => 0.22 + 0.7 * v,
+    alpha: (v) => 0.22 + 0.7 * Math.min(1, v),
   },
   falloff: {
     cell: 3,
@@ -126,20 +265,25 @@ const SHADES = {
   planet: {
     cell: 4,
     fps: 10,
-    shade: (x, y, c, r, t) => planet(x, y, c, r, t),
-    alpha: (v) => 0.3 + 0.7 * v,
+    shade: (x, y, c, r, t) => {
+      if (x === 0 && y === 0) planetStorm.update(c, r, t);
+      return Math.max(planet(x, y, c, r, t) + planetStorm.flash * 0.6, planetStorm.bolt(x, y, c));
+    },
+    alpha: (v) => 0.3 + 0.7 * Math.min(1, v),
   },
 };
 
 // A planet rising at the foot of the download section, lit from above, and two
 // small eclipses beside the card. Sizes are in cells.
-function planet(x, y, c, r, t) {
+function planetGeometry(c, r) {
   const cell = 4;
   const R = Math.max(c * 0.5, 260 / cell);
-  const cx = c / 2;
   // The visible arc takes the bottom part of the section, whatever its height.
   const arc = Math.min(R * 0.62, r * 0.3);
-  const cy = r - arc + R;
+  return { R, cx: c / 2, cy: r - arc + R };
+}
+function planet(x, y, c, r, t) {
+  const { R, cx, cy } = planetGeometry(c, r);
   const dx = x - cx;
   const dy = y - cy;
   const d = Math.sqrt(dx * dx + dy * dy);

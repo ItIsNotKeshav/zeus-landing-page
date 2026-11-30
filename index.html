@@ -6,7 +6,7 @@
   <title>Zeus: WhatsApp for your desktop, native and fast</title>
   <meta name="description" content="Zeus is a native WhatsApp client for Windows, macOS and Linux, written in Rust. No browser inside: about 150 MB of memory where WhatsApp Web needs over a gigabyte.">
   <meta name="theme-color" content="#0a0a09">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
@@ -14,15 +14,22 @@
   <meta property="og:description" content="A native WhatsApp client written in Rust. Dark and Light, calls, themes, and your chats kept in an encrypted archive on your own computer.">
   <meta property="og:image" content="/og.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <script>
+    // Dark or Light before first paint: the visitor's choice, else the system's.
+    try { const m = localStorage.getItem("zeus-site-mode"); document.documentElement.dataset.mode = m === "light" || m === "dark" ? m : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; } catch { document.documentElement.dataset.mode = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="bolt-z" viewBox="33 29 62 70"><path fill="currentColor" d="M36.6 31Q35 31 35 32.6v9.3q0 1.6 1.6 1.6h29.8q1.6 0 .51 1.17L48.24 64.83Q47.15 66 48.75 66h6.8q1.6 0 .51 1.17L41.09 83.33Q40 84.5 38.4 84.5h-1.8Q35 84.5 35 86.1v9.3q0 1.6 1.6 1.6h54.8q1.6 0 1.6-1.6v-9.3q0-1.6-1.6-1.6H61.6q-1.6 0-.51-1.17L79.76 63.17Q80.85 62 79.25 62h-6.8q-1.6 0-.51-1.17L86.91 44.67Q88 43.5 89.6 43.5h1.8q1.6 0 1.6-1.6v-9.3q0-1.6-1.6-1.6z"/></symbol>
+    <symbol id="moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="sun" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></g></symbol>
+    <symbol id="bolt" viewBox="0 0 12 14"><path d="M7.2.6 1.4 8h4l-1 5.4L10.6 6h-4z" fill="currentColor"/></symbol>
     <symbol id="arrow-r" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="arrow-ne" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -44,6 +51,7 @@
       </nav>
       <div class="nav-side is-end">
         <a class="nav-login" href="https://github.com/ItIsNotKeshav/Zeus">GitHub</a>
+        <button type="button" class="mode-switch" data-mode-switch aria-label="Switch to Light" title="Dark or Light"><svg class="moon" aria-hidden="true"><use href="#moon"/></svg><svg class="sun" aria-hidden="true"><use href="#sun"/></svg></button>
         <a class="button is-small" href="/download.html">Download <svg width="14" height="14" aria-hidden="true"><use href="#arrow-r"/></svg></a>
       </div>
     </div>
@@ -54,12 +62,12 @@
       <div class="hero-head">
         <h1 class="hero-title" data-words>
           <span class="line">WhatsApp on your desktop.</span>
-          <span class="line">Without the browser.</span>
+          <span class="line">Without the <em>browser</em>.</span>
         </h1>
         <div class="hero-aside">
           <p>Zeus is a native WhatsApp app for Windows, macOS and Linux, written in Rust. It opens in a blink and needs a fraction of WhatsApp Web's memory. Free and open source.</p>
           <div class="hero-buttons">
-            <a class="button" href="/download.html">Download <span data-latest-version>%LATEST_VERSION%</span> <svg width="14" height="14" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+            <a class="button" href="/download.html"><svg class="bolt" aria-hidden="true"><use href="#bolt"/></svg><span>Download Zeus <span data-latest-version>%LATEST_VERSION%</span></span></a>
             <a class="button is-ghost" href="#releases">What's new</a>
           </div>
         </div>
@@ -74,7 +82,7 @@
             <span class="mono" data-latest-pill-text>%LATEST_PILL%</span>
           </a>
           <div class="stage-window">
-            <img src="/img/themes/zeus-dark.webp" alt="Zeus in the Dark theme, a chat open beside the chat list" width="1600" height="936" fetchpriority="high">
+            <img src="/img/themes/zeus-dark.webp" data-dark="/img/themes/zeus-dark.webp" data-light="/img/themes/zeus-light.webp" alt="Zeus, a chat open beside the chat list" width="1600" height="936" fetchpriority="high">
           </div>
           <div class="toast" aria-hidden="true">
             <div class="toast-head"><svg class="pill-bolt" aria-hidden="true"><use href="#bolt-z"/></svg><span class="toast-label">New message</span><span class="toast-site mono">zeus · now</span></div>
@@ -96,7 +104,7 @@
     <section class="said" id="speed" aria-labelledby="speed-title">
       <h2 class="section-title is-said" id="speed-title">
         <span class="is-dim">“WhatsApp Web wants a gigabyte.”</span>
-        <span class="said-line" data-words>Zeus makes do with 150 MB.</span>
+        <span class="said-line" data-words>Zeus makes do with <em>150 MB</em>.</span>
       </h2>
       <div class="said-grid">
         <article class="card reveal" style="--i:0">
@@ -173,7 +181,7 @@
 
     <!-- A real app: setup, price, the experimental switches and the theme card. -->
     <section class="app" id="app" aria-labelledby="app-title">
-      <h2 class="section-title reveal" id="app-title">A real app, first.</h2>
+      <h2 class="section-title reveal" id="app-title"><span>A <em>real</em> app, first.</span></h2>
       <div class="app-grid">
         <div class="app-main">
           <article class="card is-setup reveal">
@@ -256,7 +264,7 @@
       <div class="shipped-head">
         <div class="shipped-lead reveal">
           <span class="chip">NEW IN 0.44</span>
-          <h2 id="shipped-title"><span>Reads your PDFs.</span><span>Picks your camera.</span></h2>
+          <h2 id="shipped-title"><span>Reads your <em>PDFs</em>.</span><span>Picks your camera.</span></h2>
         </div>
         <p class="reveal" style="--i:2">Zeus 0.44 opens PDFs right where they arrive, lets you choose the camera calls use, searches a chat beside it, and wears a new bolt Z icon. It updates itself, so it may already be on your computer.</p>
       </div>
@@ -277,7 +285,7 @@
       <div class="shipped-head">
         <div class="shipped-lead reveal">
           <span class="chip">CALLS</span>
-          <h2 id="calls-title"><span>Calls that carry.</span><span>Groups included.</span></h2>
+          <h2 id="calls-title"><span>Calls that carry.</span><span>Groups <em>included</em>.</span></h2>
         </div>
         <ul class="calls-notes reveal" style="--i:2">
           <li>Echo cancelling keeps your speakers out of the call and lifts quiet voices.</li>
@@ -297,7 +305,7 @@
     </section>
 
     <section class="tour" id="tour" aria-labelledby="tour-title">
-      <h2 class="section-title is-said reveal" id="tour-title"><span class="is-dim">Twenty-two seconds,</span><span>no account needed.</span></h2>
+      <h2 class="section-title is-said reveal" id="tour-title"><span class="is-dim">Twenty-two seconds,</span><span>no account <em>needed</em>.</span></h2>
       <div class="tour-stage reveal">
         <canvas data-field="card" data-seed="9" aria-hidden="true"></canvas>
         <span class="stage-pill is-static"><svg class="pill-bolt" aria-hidden="true"><use href="#bolt-z"/></svg><b>The tour</b><span class="mono">demo cast · 0:22</span></span>
@@ -313,7 +321,7 @@
     </section>
 
     <section class="more" id="features" aria-labelledby="more-title">
-      <h2 class="section-title reveal" id="more-title">Everything else, too.</h2>
+      <h2 class="section-title reveal" id="more-title"><span>Everything <em>else</em>, too.</span></h2>
       <div class="more-cols">
         <div class="reveal" style="--i:0">
           <h3 class="col-head">CHATS</h3>
@@ -367,7 +375,7 @@
 
     <!-- Questions, answered in a chat beside the list. -->
     <section class="faq" id="faq" aria-labelledby="faq-title">
-      <h2 class="section-title is-said reveal" id="faq-title"><span class="is-dim">Questions?</span><span>Answers, in a chat.</span></h2>
+      <h2 class="section-title is-said reveal" id="faq-title"><span class="is-dim">Questions?</span><span>Answers, in a <em>chat</em>.</span></h2>
       <div class="faq-body">
         <div class="faq-stage reveal">
           <canvas data-field="stars" aria-hidden="true"></canvas>
@@ -398,7 +406,7 @@
 
     <section class="releases" id="releases" aria-labelledby="releases-title">
       <div class="releases-head">
-        <h2 class="section-title is-said reveal" id="releases-title"><span class="is-dim">What changed,</span><span>release by release.</span></h2>
+        <h2 class="section-title is-said reveal" id="releases-title"><span class="is-dim">What changed,</span><span>release by <em>release</em>.</span></h2>
         <p class="reveal" style="--i:1">Pick a version to read its notes. Zeus updates itself, so the newest one is usually already on your computer. <span class="mono"><span data-release-count>%RELEASE_COUNT%</span> releases</span></p>
       </div>
       <div class="rb reveal" data-rb>
@@ -412,7 +420,7 @@
       <div class="get-scrim" aria-hidden="true"></div>
       <div class="get-head reveal">
         <span class="chip">FREE · MIT LICENCE</span>
-        <h2 id="get-title">Get Zeus <span data-latest-version>%LATEST_VERSION%</span>.</h2>
+        <h2 id="get-title">Get <em>Zeus</em> <span data-latest-version>%LATEST_VERSION%</span>.</h2>
       </div>
       <div class="composer reveal" style="--i:1" data-composer>
         <div class="composer-box">
@@ -441,7 +449,7 @@
 
   <footer class="footer">
     <div class="footer-top">
-      <p class="footer-signoff">Leave the browser tab behind.<br>Let Zeus do the rest.</p>
+      <p class="footer-signoff">Leave the browser tab behind.<br>Let <em>Zeus</em> do the rest.</p>
       <div class="footer-columns">
         <div>
           <p class="footer-heading">PRODUCT</p>

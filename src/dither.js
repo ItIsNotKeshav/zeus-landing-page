@@ -45,13 +45,18 @@ export const smooth = (a, b, x) => {
 };
 
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-const INK = [237, 235, 229];
+// Dots take the canvas's CSS colour (see .dither in style.css), so they follow
+// Dark and Light.
+function cssColor(canvas) {
+  const m = getComputedStyle(canvas).color.match(/[\d.]+/g);
+  return m ? [Number(m[0]), Number(m[1]), Number(m[2])] : [233, 237, 244];
+}
 const DEVELOP_MS = 1400;
 
 // A field fills its parent. `shade(x, y, cols, rows, t)` gives each cell's
 // brightness; `alpha(v)` how strongly a lit cell shows. Fields that move only
 // redraw while they are on screen, at a calm frame rate.
-export function field(canvas, { cell = 3, shade, alpha = (v) => 0.28 + 0.72 * v, fps = 0, color = INK, onDraw } = {}) {
+export function field(canvas, { cell = 3, shade, alpha = (v) => 0.28 + 0.72 * v, fps = 0, onDraw } = {}) {
   const ctx = canvas.getContext("2d");
   canvas.classList.add("dither");
   canvas.style.setProperty("--cell", `${cell}px`);
@@ -65,6 +70,14 @@ export function field(canvas, { cell = 3, shade, alpha = (v) => 0.28 + 0.72 * v,
   let develop = reduced ? 1 : 0;
   let developStart = 0;
   const start = performance.now();
+  let color = cssColor(canvas);
+  document.addEventListener("zeus-mode", () => {
+    // Wait for the new colours to apply, then redraw once.
+    requestAnimationFrame(() => {
+      color = cssColor(canvas);
+      draw(performance.now());
+    });
+  });
 
   function size() {
     // Layout size, not the on-screen box, so entrance transforms don't shrink it.

@@ -6,22 +6,29 @@
   <title>Download Zeus</title>
   <meta name="description" content="Download Zeus, the native WhatsApp app for Windows, macOS and Linux. Free and open source.">
   <meta name="theme-color" content="#0a0a09">
-  <meta name="color-scheme" content="dark">
+  <meta name="color-scheme" content="dark light">
   <link rel="icon" href="/logo.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Download Zeus">
   <meta property="og:description" content="The native WhatsApp app for Windows, macOS and Linux. Free and open source.">
   <meta property="og:image" content="/og.jpg">
+  <script>
+    // Dark or Light before first paint: the visitor's choice, else the system's.
+    try { const m = localStorage.getItem("zeus-site-mode"); document.documentElement.dataset.mode = m === "light" || m === "dark" ? m : matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; } catch { document.documentElement.dataset.mode = matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark"; }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
   <link rel="stylesheet" href="/src/style.css">
 </head>
 <body class="is-page">
   <a class="skip" href="#main">Skip to content</a>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true">
     <symbol id="bolt-z" viewBox="33 29 62 70"><path fill="currentColor" d="M36.6 31Q35 31 35 32.6v9.3q0 1.6 1.6 1.6h29.8q1.6 0 .51 1.17L48.24 64.83Q47.15 66 48.75 66h6.8q1.6 0 .51 1.17L41.09 83.33Q40 84.5 38.4 84.5h-1.8Q35 84.5 35 86.1v9.3q0 1.6 1.6 1.6h54.8q1.6 0 1.6-1.6v-9.3q0-1.6-1.6-1.6H61.6q-1.6 0-.51-1.17L79.76 63.17Q80.85 62 79.25 62h-6.8q-1.6 0-.51-1.17L86.91 44.67Q88 43.5 89.6 43.5h1.8q1.6 0 1.6-1.6v-9.3q0-1.6-1.6-1.6z"/></symbol>
+    <symbol id="moon" viewBox="0 0 16 16"><path d="M13.5 9.6A5.6 5.6 0 0 1 6.4 2.5a5.6 5.6 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></symbol>
+    <symbol id="sun" viewBox="0 0 16 16"><g fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.3M8 13.2v1.3M1.5 8h1.3M13.2 8h1.3M3.4 3.4l.9.9M11.7 11.7l.9.9M3.4 12.6l.9-.9M11.7 4.3l.9-.9"/></g></symbol>
+    <symbol id="bolt" viewBox="0 0 12 14"><path d="M7.2.6 1.4 8h4l-1 5.4L10.6 6h-4z" fill="currentColor"/></symbol>
     <symbol id="arrow-r" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -41,6 +48,7 @@
       </nav>
       <div class="nav-side is-end">
         <a class="nav-login" href="https://github.com/ItIsNotKeshav/Zeus">GitHub</a>
+        <button type="button" class="mode-switch" data-mode-switch aria-label="Switch to Light" title="Dark or Light"><svg class="moon" aria-hidden="true"><use href="#moon"/></svg><svg class="sun" aria-hidden="true"><use href="#sun"/></svg></button>
         <a class="button is-small" href="/#releases">Release notes <svg width="14" height="14" aria-hidden="true"><use href="#arrow-r"/></svg></a>
       </div>
     </div>
@@ -52,7 +60,7 @@
       <div class="get-scrim" aria-hidden="true"></div>
       <div class="get-head">
         <span class="chip is-lit">VERSION <span data-latest-version>%LATEST_VERSION%</span></span>
-        <h1 id="get-title" data-words>Leave the tab behind.</h1>
+        <h1 id="get-title" data-words>Leave the tab <em>behind</em>.</h1>
         <p>Free for Windows, macOS and Linux, released %LATEST_DATE%. After this one, Zeus updates itself. Notes for every version on <a href="https://github.com/ItIsNotKeshav/Zeus/releases">GitHub</a>.</p>
       </div>
       <div class="composer" data-composer>

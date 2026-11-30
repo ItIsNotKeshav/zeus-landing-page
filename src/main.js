@@ -165,7 +165,7 @@ const SHAPES = {
   price: {
     cell: 3,
     paint(ctx, c, r) {
-      ctx.font = `500 ${Math.round(r * 1.02)}px Geist, sans-serif`;
+      ctx.font = `500 ${Math.round(r * 1.02)}px Fraunces, Georgia, serif`;
       ctx.letterSpacing = `${-Math.round(r * 0.06)}px`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -197,8 +197,8 @@ const SHAPES = {
       // As large as the band allows, cut off at the foot, never at the side.
       let size = Math.round(r * 1.6);
       const set = () => {
-        ctx.font = `500 ${size}px Geist, sans-serif`;
-        ctx.letterSpacing = `${-Math.round(size * 0.065)}px`;
+        ctx.font = `500 ${size}px Fraunces, Georgia, serif`;
+        ctx.letterSpacing = `${-Math.round(size * 0.04)}px`;
       };
       set();
       const width = ctx.measureText("Zeus").width;
@@ -213,7 +213,7 @@ const SHAPES = {
     grain: 0.16,
   },
 };
-document.fonts.ready.then(() => {
+Promise.all([document.fonts.load("500 120px Fraunces"), document.fonts.ready]).catch(() => {}).then(() => {
   for (const canvas of $$("canvas[data-shape]")) shape(canvas, SHAPES[canvas.dataset.shape]);
 });
 
