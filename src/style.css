@@ -574,9 +574,10 @@ html:not(.js) .reveal, html:not(.js) .section-title .said-line .word { opacity: 
   .hero-head { padding-top: 28px; }
   .hero-title { font-size: clamp(30px, 9.4vw, 44px); line-height: 1.02; letter-spacing: -.045em; white-space: normal; }
   .hero-stage { margin-top: 36px; }
-  .stage-frame { border-radius: 14px; aspect-ratio: 4 / 3.4; }
-  .stage-window { left: 5%; right: auto; width: 150%; top: 22%; bottom: -4%; border-radius: 10px; }
-  .stage-pill { top: 5%; left: 5%; height: 36px; padding: 0 12px; gap: 7px; font-size: 13px; max-width: 90%; }
+  .stage-frame { border-radius: 14px; aspect-ratio: 1800 / 1100; }
+  .stage-window { left: 4%; right: 4%; top: 19%; bottom: -3%; border-radius: 8px; }
+  .stage-pill { top: 4%; left: 4%; height: 30px; padding: 0 10px; gap: 6px; font-size: 12px; max-width: 92%; }
+  .stage-pill .pill-bolt { width: 12px; height: 13px; }
   .stage-pill .mono { display: none; }
   .stage-pill.is-static { top: 16px; left: 16px; height: 34px; font-size: 13px; }
   .stage-pill.is-static .mono { display: inline; font-size: 11px; }
