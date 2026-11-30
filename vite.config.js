@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
 import { renderBrowser, version, formatDate, pillText } from "./src/releases.js";
 
@@ -26,5 +27,13 @@ function releaseNotes() {
 
 export default defineConfig({
   plugins: [releaseNotes()],
-  build: { chunkSizeWarningLimit: 900 },
+  build: {
+    chunkSizeWarningLimit: 900,
+    rollupOptions: {
+      input: {
+        main: fileURLToPath(new URL("./index.html", import.meta.url)),
+        download: fileURLToPath(new URL("./download.html", import.meta.url)),
+      },
+    },
+  },
 });

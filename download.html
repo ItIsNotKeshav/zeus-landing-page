@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Download Zeus</title>
+  <meta name="description" content="Download Zeus, the native WhatsApp app for Windows, macOS and Linux. Free and open source.">
+  <meta name="theme-color" content="#0a0a09">
+  <meta name="color-scheme" content="dark">
+  <link rel="icon" href="/logo.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Download Zeus">
+  <meta property="og:description" content="The native WhatsApp app for Windows, macOS and Linux. Free and open source.">
+  <meta property="og:image" content="/og.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400..600&display=swap">
+  <link rel="stylesheet" href="/src/style.css">
+</head>
+<body class="is-page">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="bolt-z" viewBox="33 29 62 70"><path fill="currentColor" d="M36.6 31Q35 31 35 32.6v9.3q0 1.6 1.6 1.6h29.8q1.6 0 .51 1.17L48.24 64.83Q47.15 66 48.75 66h6.8q1.6 0 .51 1.17L41.09 83.33Q40 84.5 38.4 84.5h-1.8Q35 84.5 35 86.1v9.3q0 1.6 1.6 1.6h54.8q1.6 0 1.6-1.6v-9.3q0-1.6-1.6-1.6H61.6q-1.6 0-.51-1.17L79.76 63.17Q80.85 62 79.25 62h-6.8q-1.6 0-.51-1.17L86.91 44.67Q88 43.5 89.6 43.5h1.8q1.6 0 1.6-1.6v-9.3q0-1.6-1.6-1.6z"/></symbol>
+    <symbol id="arrow-r" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </svg>
+
+  <header class="nav is-top" data-nav>
+    <div class="nav-inner">
+      <div class="nav-side">
+        <a class="logo" href="/" aria-label="Zeus, home">
+          <svg class="logo-mark" aria-hidden="true"><use href="#bolt-z"/></svg><span>Zeus</span>
+        </a>
+      </div>
+      <nav class="nav-links" aria-label="Sections">
+        <a href="/#speed">Speed</a>
+        <a href="/#app">Features</a>
+        <a href="/#lab">Two chats<span class="soon">LAB</span></a>
+        <a href="/#calls">Calls</a>
+        <a href="/#releases">Releases</a>
+      </nav>
+      <div class="nav-side is-end">
+        <a class="nav-login" href="https://github.com/ItIsNotKeshav/Zeus">GitHub</a>
+        <a class="button is-small" href="/#releases">Release notes <svg width="14" height="14" aria-hidden="true"><use href="#arrow-r"/></svg></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="get is-page" aria-labelledby="get-title">
+      <div class="get-field" aria-hidden="true"><canvas data-field="planet"></canvas></div>
+      <div class="get-scrim" aria-hidden="true"></div>
+      <div class="get-head">
+        <span class="chip is-lit">VERSION <span data-latest-version>%LATEST_VERSION%</span></span>
+        <h1 id="get-title" data-words>Leave the tab behind.</h1>
+        <p>Free for Windows, macOS and Linux, released %LATEST_DATE%. After this one, Zeus updates itself. Notes for every version on <a href="https://github.com/ItIsNotKeshav/Zeus/releases">GitHub</a>.</p>
+      </div>
+      <div class="composer" data-composer>
+        <div class="composer-box">
+          <div class="composer-dock">
+            <svg class="pill-bolt" aria-hidden="true"><use href="#bolt-z"/></svg>
+            <p class="composer-note" data-composer-note><b>Windows</b> Installer for your user, no admin rights. SmartScreen warns once: choose More info, then Run anyway.</p>
+          </div>
+          <a class="composer-input" href="https://github.com/ItIsNotKeshav/Zeus/releases/latest" data-composer-link>
+            <span class="round">+</span>
+            <span class="composer-field"><span class="composer-prompt">Download for</span> <span class="composer-value" data-composer-value>Windows · setup.exe</span><span class="caret" aria-hidden="true"></span></span>
+            <span class="round is-send" aria-hidden="true"><svg width="15" height="15" viewBox="0 0 16 16"><path d="M8 2.5v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          </a>
+        </div>
+        <div class="composer-foot">
+          <div class="platforms" role="radiogroup" aria-label="Platform" data-platforms>
+            <button type="button" role="radio" aria-checked="true" data-os="windows">Windows</button>
+            <button type="button" role="radio" aria-checked="false" data-os="mac">macOS</button>
+            <button type="button" role="radio" aria-checked="false" data-os="linux">Linux</button>
+            <button type="button" role="radio" aria-checked="false" data-os="source">Source</button>
+          </div>
+          <span class="flex"></span>
+          <span class="hint"><kbd>↵ Return</kbd> to download</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/src/download.js"></script>
+</body>
+</html>
