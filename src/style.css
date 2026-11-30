@@ -134,7 +134,7 @@ kbd { font: inherit; }
 }
 .stage-frame::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; z-index: 5; }
 .stage-window {
-  position: absolute; left: 4%; right: 13%; top: 11.5%; bottom: -2%;
+  position: absolute; left: 4%; right: 4%; top: 11.5%; bottom: -2%;
   border-radius: 16px; overflow: hidden; background: #0d0d0d;
   box-shadow: 0 0 0 1px #2a2926, 0 40px 90px rgba(0, 0, 0, .7);
 }
@@ -152,7 +152,7 @@ a.stage-pill:hover { box-shadow: inset 0 0 0 1px #45443e, 0 18px 40px rgba(0, 0,
 .stage-pill.is-static .mono { font-size: 12px; }
 .live { width: 8px; height: 8px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 3px rgba(232, 168, 152, .18); animation: live 2s var(--ease-out) infinite; }
 .toast {
-  position: absolute; right: 2.5%; top: 34%; z-index: 3; width: min(31%, 420px);
+  position: absolute; right: 2.5%; top: 30%; z-index: 3; width: min(29%, 440px);
   display: flex; flex-direction: column; gap: 10px; padding: 14px 12px 12px;
   background: #171716; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line-3), 0 30px 70px rgba(0, 0, 0, .7);
 }

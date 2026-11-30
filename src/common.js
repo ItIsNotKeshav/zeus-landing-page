@@ -59,9 +59,12 @@ const SHADES = {
     cell: 3,
     fps: 12,
     shade: (x, y, c, r, t) => {
-      const n = fbm(x * 0.028 + t * 0.05, y * 0.04 - t * 0.025);
-      const lift = 0.12 * (1 - y / r);
-      return smooth(0.3, 0.82, n + lift) * 0.97;
+      // Soft clouds, broken into a mosaic of blocks of different density.
+      const bx = Math.floor(x / 8) * 8;
+      const by = Math.floor(y / 8) * 8;
+      const n = 0.5 * fbm(x * 0.028 + t * 0.05, y * 0.04 - t * 0.025) + 0.5 * fbm(bx * 0.03 + 40 + t * 0.04, by * 0.045);
+      const lift = 0.1 * (1 - y / r);
+      return smooth(0.34, 0.78, n + lift) * 0.98;
     },
     alpha: (v) => 0.22 + 0.7 * v,
   },
@@ -81,8 +84,10 @@ const SHADES = {
       cell: 3,
       fps: 8,
       shade: (x, y, c, r, t) => {
-        const n = fbm(x * 0.045 + s * 13.1 + t * 0.03, y * 0.055 + s * 7.7 - t * 0.02);
-        return smooth(0.34, 0.9, n) * 0.8 * (0.7 + 0.3 * (1 - y / r));
+        const bx = Math.floor(x / 7) * 7;
+        const by = Math.floor(y / 7) * 7;
+        const n = 0.55 * fbm(x * 0.045 + s * 13.1 + t * 0.03, y * 0.055 + s * 7.7 - t * 0.02) + 0.45 * fbm(bx * 0.04 + s * 5.3, by * 0.05 + s * 2.1);
+        return smooth(0.36, 0.86, n) * 0.8 * (0.7 + 0.3 * (1 - y / r));
       },
       alpha: (v) => 0.12 + 0.55 * v,
     };
@@ -122,7 +127,7 @@ const SHADES = {
     cell: 4,
     fps: 10,
     shade: (x, y, c, r, t) => planet(x, y, c, r, t),
-    alpha: (v) => 0.22 + 0.78 * v,
+    alpha: (v) => 0.3 + 0.7 * v,
   },
 };
 
@@ -143,7 +148,7 @@ function planet(x, y, c, r, t) {
     const inner = R - d;
     const up = Math.max(0, -dy / d);
     // A bright limb that fades inward through the pattern, and a faint lit surface.
-    const limb = Math.exp(-inner / 9) * (0.55 + 0.55 * up) + Math.exp(-inner / 28) * 0.22 * up;
+    const limb = Math.exp(-inner / 7) * (0.7 + 0.45 * up) + Math.exp(-inner / 26) * 0.2 * up;
     const surface = (0.05 + 0.16 * fbm(x * 0.035 + t * 0.03, y * 0.05)) * up * Math.exp(-inner / 90);
     v = Math.max(limb, surface);
   } else {
@@ -162,8 +167,8 @@ function planet(x, y, c, r, t) {
 const eclipses = (c, r) => {
   if (c < 150) return [[c * 0.12, 210 / 4, 5]];
   return [
-    [c * 0.2, 330 / 4, 9],
-    [c * 0.8, 410 / 4, 5],
+    [c * 0.25, 340 / 4, 9],
+    [c * 0.76, 420 / 4, 5],
   ];
 };
 
