@@ -3,7 +3,16 @@ import { shape } from "./dither.js";
 import { ACCENTS, THEMES } from "./themes.js";
 import { REPO, fromApi, pillText, renderPane, renderRow, version } from "./releases.js";
 import HIGHLIGHTS from "./highlights.json";
-import "./storm.js";
+import "./ascii.js";
+
+// A bolt from the hero's letters lands on the window: it flashes blue.
+document.addEventListener("ascii-strike", () => {
+  const frame = document.querySelector(".stage-frame");
+  if (!frame) return;
+  frame.classList.remove("is-struck");
+  void frame.offsetWidth;
+  frame.classList.add("is-struck");
+});
 
 const EASE_OUT = "cubic-bezier(.2, 0, 0, 1)";
 

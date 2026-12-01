@@ -73,6 +73,7 @@
         </div>
       </div>
 
+      <div class="hero-ascii" data-ascii="storm-sky" aria-hidden="true"></div>
       <div class="hero-stage">
         <div class="stage-frame">
           <canvas data-field="hero" aria-hidden="true"></canvas>
@@ -411,46 +412,6 @@
       </div>
       <div class="rb reveal" data-rb>
 <!--releases-->
-      </div>
-    </section>
-
-    <!-- The storm: a little Rust program drawing a storm in dots, live (src/storm.js). -->
-    <section class="storm is-last" id="storm" aria-labelledby="storm-title">
-      <div class="storm-head">
-        <h2 class="section-title is-said reveal" id="storm-title"><span class="is-dim">Before you go,</span><span>call a <em>bolt</em>.</span></h2>
-        <p class="storm-lede reveal" style="--i:1">A tiny storm written in Rust, redrawn thirty times a second. Click the sky to call a bolt, hold to charge a big one, and hit the tower to deliver a message.</p>
-      </div>
-      <div class="storm-card reveal" style="--i:2" data-storm data-render="dots">
-        <div class="storm-view" tabindex="0" role="button" aria-label="A storm drawn in dots. Press Enter to call a bolt, Shift and Enter for a big one." data-storm-view>
-          <canvas class="storm-dots" data-storm-dots aria-hidden="true"></canvas>
-          <canvas class="storm-ascii" data-storm-ascii aria-hidden="true"></canvas>
-          <div class="storm-time mono" aria-hidden="true"><i></i>t <span data-storm-time>00.00</span>s</div>
-          <dl class="storm-stats mono" aria-hidden="true">
-            <div><dd data-stat="label">night storm</dd></div>
-            <div><dt>bolts</dt><dd data-stat="bolts">0</dd></div>
-            <div><dt>rain</dt><dd data-stat="rain">0</dd></div>
-            <div><dt>cover</dt><dd data-stat="cover">0%</dd></div>
-            <div><dt>wind</dt><dd data-stat="wind">+1.2</dd></div>
-            <div><dt>sent</dt><dd data-stat="sent">0</dd></div>
-          </dl>
-          <p class="storm-hint mono" aria-hidden="true"><svg class="pill-bolt" aria-hidden="true"><use href="#bolt"/></svg>click to call a bolt · hold to charge</p>
-          <div class="storm-charge" data-storm-charge aria-hidden="true"></div>
-        </div>
-        <div class="storm-code">
-          <div class="storm-code-head">
-            <span class="storm-file mono">storm.rs</span>
-            <span class="storm-run mono"><i></i><span data-storm-status>running · 30 fps</span></span>
-            <span class="flex"></span>
-            <div class="storm-seg" role="radiogroup" aria-label="Draw with">
-              <button type="button" role="radio" aria-checked="true" data-render="dots">dots</button>
-              <button type="button" role="radio" aria-checked="false" data-render="ascii">letters</button>
-            </div>
-            <button type="button" class="storm-pause" data-storm-pause aria-pressed="false" aria-label="Pause the storm"><svg viewBox="0 0 12 12" aria-hidden="true"><path class="is-bars" d="M3.5 2.5v7M8.5 2.5v7"/><path class="is-play" d="M3.5 2.2v7.6L9.8 6z"/></svg></button>
-          </div>
-          <div class="storm-code-body" aria-label="storm.rs, the program drawing the storm">
-            <div class="storm-code-scroll"><div class="storm-hl" aria-hidden="true"></div><ol data-storm-lines></ol></div>
-          </div>
-        </div>
       </div>
     </section>
 
