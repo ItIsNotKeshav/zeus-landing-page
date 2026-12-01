@@ -528,8 +528,10 @@ export function storm(card) {
     // Keep it inside the scene on narrow screens.
     const over = el.offsetLeft + el.offsetWidth - (view.clientWidth - 12);
     if (over > 0) el.style.left = `${Math.max(12, el.offsetLeft - over)}px`;
-    const old = $$(".storm-bubble:not(.is-out)", view);
-    if (old.length > 2) old[0].classList.add("is-out");
+    // One message at a time on a phone, two on wider screens.
+    const shown = $$(".storm-bubble:not(.is-out)", view);
+    const keep = view.clientWidth < 560 ? 1 : 2;
+    shown.slice(0, Math.max(0, shown.length - keep)).forEach((b) => b.classList.add("is-out"));
     setTimeout(() => el.classList.add("is-out"), 2600);
     setTimeout(() => el.remove(), 3200);
   }
