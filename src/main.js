@@ -3,6 +3,7 @@ import { shape } from "./dither.js";
 import { ACCENTS, THEMES } from "./themes.js";
 import { REPO, fromApi, pillText, renderPane, renderRow, version } from "./releases.js";
 import HIGHLIGHTS from "./highlights.json";
+import "./storm.js";
 
 const EASE_OUT = "cubic-bezier(.2, 0, 0, 1)";
 

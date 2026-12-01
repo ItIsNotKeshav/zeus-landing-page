@@ -736,3 +736,148 @@ html:not(.js) .reveal, html:not(.js) .section-title .said-line .word { opacity: 
 
 /* Light: the download sky deepens toward the planet so its white ring reads. */
 [data-mode="light"] .get::before { background: linear-gradient(180deg, var(--paper), #e3f0ff 30%, #a9d0ff 70%, #5d9fff); }
+
+/* The storm: a scene drawn in dots beside the Rust that "draws" it (src/storm.js). */
+.storm { padding-top: 140px; }
+.storm-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin: 0 var(--edge) 48px; }
+.storm-head .section-title { margin: 0; }
+.storm-lede { max-width: 420px; padding-bottom: 6px; color: var(--secondary); font-size: 16px; line-height: 24px; text-wrap: pretty; }
+.storm-card {
+  --code-bg: #0a0d13; --code-head: #0d1118; --code-line: rgba(106, 164, 255, .1); --code-num: #3a414d; --code-text: #aab3c2;
+  --syn-kw: #6aa4ff; --syn-fn: #dfe8f8; --syn-type: #b9d3a9; --syn-num: #f2c48d; --syn-const: #f2a796; --syn-com: #5c6472;
+  display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); margin: 0 var(--edge);
+  border-radius: 28px; overflow: hidden; isolation: isolate; background: var(--code-bg); box-shadow: inset 0 0 0 1px var(--line), 0 40px 90px var(--sh);
+}
+[data-mode="light"] .storm-card {
+  --code-bg: #ffffff; --code-head: #f6f8fc; --code-line: rgba(47, 123, 255, .09); --code-num: #b3bdcc; --code-text: #4c586d;
+  --syn-kw: #1f63e0; --syn-fn: #0d1626; --syn-type: #3f7a35; --syn-num: #b0651a; --syn-const: #c4472f; --syn-com: #98a2b3;
+}
+.storm-view {
+  position: relative; height: 600px; overflow: hidden; background: #05080e; cursor: crosshair;
+  touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+[data-mode="light"] .storm-view { background: #f3f6fb; }
+.storm-view:focus-visible { outline: 2px solid var(--brand-hi); outline-offset: -4px; border-radius: 0; }
+.storm-dots, .storm-ascii { position: absolute; top: 0; left: 0; max-width: none; pointer-events: none; transition: opacity .45s var(--ease-out); }
+.storm-dots {
+  image-rendering: pixelated;
+  --r: calc(var(--cell) * .4);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 var(--r), transparent calc(var(--r) + .7px));
+  -webkit-mask-size: var(--cell) var(--cell);
+  mask-image: radial-gradient(circle at 50% 50%, #000 var(--r), transparent calc(var(--r) + .7px));
+  mask-size: var(--cell) var(--cell);
+}
+.storm-ascii { width: 100%; height: 100%; opacity: 0; }
+.storm-card[data-render="ascii"] .storm-ascii { opacity: 1; }
+.storm-card[data-render="ascii"] .storm-dots { opacity: 0; }
+/* Captions over the scene, on a soft scrim so they read in both modes. */
+.storm-time, .storm-stats, .storm-hint { position: absolute; z-index: 2; color: rgba(233, 240, 255, .86); font-size: 12px; line-height: 16px; text-shadow: 0 1px 8px rgba(0, 0, 0, .55); pointer-events: none; }
+[data-mode="light"] :is(.storm-time, .storm-stats, .storm-hint) { color: rgba(13, 22, 38, .82); text-shadow: 0 1px 8px rgba(255, 255, 255, .7); }
+.storm-time { top: 16px; right: 18px; display: flex; align-items: center; gap: 7px; height: 30px; padding: 0 12px; border-radius: 15px; background: var(--glass); color: var(--ink-2); text-shadow: none; box-shadow: inset 0 0 0 1px var(--fill-3), 0 10px 30px var(--sh); font-variant-numeric: tabular-nums; }
+[data-mode="light"] .storm-time { color: var(--ink-2); text-shadow: none; }
+.storm-time i, .storm-run i { width: 6px; height: 6px; border-radius: 50%; background: #7fe0a0; box-shadow: 0 0 0 3px rgba(127, 224, 160, .16); animation: live 2s var(--ease-out) infinite; }
+.is-paused :is(.storm-time, .storm-run) i { background: var(--quaternary); box-shadow: none; animation: none; }
+.storm-stats { left: 20px; right: 20px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 4px 22px; font-variant-numeric: tabular-nums; }
+.storm-stats div { display: flex; gap: 7px; }
+.storm-stats dt { opacity: .62; }
+.storm-stats::before { content: ""; position: absolute; inset: -40px -20px -16px; z-index: -1; background: linear-gradient(to top, rgba(4, 7, 13, .55), transparent); }
+[data-mode="light"] .storm-stats::before { background: linear-gradient(to top, rgba(243, 246, 251, .9), rgba(243, 246, 251, .55) 55%, transparent); }
+.storm-hint {
+  top: 16px; left: 18px; display: flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px 0 10px; border-radius: 15px;
+  background: var(--glass); color: var(--ink-2); text-shadow: none; box-shadow: inset 0 0 0 1px var(--fill-3), 0 10px 30px var(--sh);
+  transition: opacity .5s var(--ease-out), translate .6s var(--ease-enter), filter .5s var(--ease-out);
+}
+[data-mode="light"] .storm-hint { color: var(--ink-2); text-shadow: none; }
+.storm-hint .pill-bolt { width: 10px; height: 12px; }
+.js .storm-card .storm-hint { animation: rise-blur 1s var(--ease-enter) 1.2s backwards; }
+.storm-hint.is-gone { opacity: 0; translate: 0 -8px; filter: blur(4px); }
+/* Holding to charge: a ring that tightens and brightens, then glows when full. */
+.storm-charge {
+  position: absolute; z-index: 2; width: 84px; height: 84px; margin: -42px 0 0 -42px; border-radius: 50%; pointer-events: none;
+  background: conic-gradient(var(--brand-hi) calc(var(--c, 0) * 360deg), transparent 0);
+  -webkit-mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  mask: radial-gradient(closest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px));
+  opacity: 0; scale: .6; transition: opacity .25s var(--ease-out), scale .4s var(--ease-enter), filter .3s var(--ease-out);
+}
+.storm-charge.is-on { opacity: 1; scale: 1; }
+.storm-charge.is-full { filter: drop-shadow(0 0 8px var(--brand-hi)); scale: 1.12; }
+/* A message pops over the sky when a bolt hits the tower. */
+.storm-bubble {
+  position: absolute; z-index: 3; display: flex; align-items: flex-start; gap: 9px; width: max-content; max-width: min(300px, calc(100% - 24px)); padding: 10px 14px 11px 12px;
+  border-radius: 16px 16px 16px 5px; background: var(--glass); box-shadow: inset 0 0 0 1px var(--fill-3), 0 18px 40px var(--sh);
+  font-size: 13px; line-height: 18px; color: var(--ink-2); pointer-events: none; transform-origin: 0 100%;
+  animation: bubble-in .55s var(--ease-enter) backwards; transition: opacity .45s var(--ease-out), translate .6s var(--ease-enter), filter .45s var(--ease-out);
+}
+.storm-bubble .pill-bolt { margin-top: 2px; }
+.storm-bubble b { display: block; color: var(--ink); font-weight: 500; }
+.storm-bubble.is-out { opacity: 0; translate: 0 -10px; filter: blur(3px); }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(10px) scale(.86); filter: blur(4px); } }
+
+/* The code panel: the line being "run" is lit, and the view follows it. */
+.storm-code { display: flex; flex-direction: column; min-width: 0; height: 600px; border-left: 1px solid var(--line); }
+.storm-code-head { display: flex; align-items: center; gap: 14px; height: 48px; padding: 0 12px 0 20px; background: var(--code-head); border-bottom: 1px solid var(--line); font-size: 12px; }
+.storm-file { color: var(--ink); }
+.storm-run { display: flex; align-items: center; gap: 7px; color: var(--quaternary); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.storm-code-head .flex { flex: 1; }
+.storm-seg { display: flex; padding: 2px; border-radius: 9px; background: var(--fill-1); box-shadow: inset 0 0 0 1px var(--line-2); }
+.storm-seg button { height: 24px; padding: 0 9px; border-radius: 7px; color: var(--quaternary); font: 11px var(--mono); transition: color .2s var(--ease-out), background .25s var(--ease-out), box-shadow .25s var(--ease-out); }
+.storm-seg button:hover { color: var(--ink-2); }
+.storm-seg button[aria-checked="true"] { background: var(--surface-3); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-3); }
+.storm-pause { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 8px; color: var(--secondary); box-shadow: inset 0 0 0 1px var(--line-3); transition: color .2s var(--ease-out), box-shadow .2s var(--ease-out), transform .14s var(--ease-out); }
+.storm-pause:hover { color: var(--ink); box-shadow: inset 0 0 0 1px var(--line-5); }
+.storm-pause:active { transform: scale(.92); }
+.storm-pause svg { width: 12px; height: 12px; overflow: visible; }
+.storm-pause path { transition: opacity .25s var(--ease-out), scale .35s var(--ease-enter); transform-origin: 50% 50%; }
+.storm-pause .is-bars { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+.storm-pause .is-play { fill: currentColor; opacity: 0; scale: .5; }
+.storm-pause[aria-pressed="true"] .is-bars { opacity: 0; scale: .5; }
+.storm-pause[aria-pressed="true"] .is-play { opacity: 1; scale: 1; }
+.storm-code-body { position: relative; flex: 1; overflow: hidden; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 40px), transparent); mask-image: linear-gradient(to bottom, transparent, #000 28px, #000 calc(100% - 40px), transparent); }
+.storm-code-scroll { position: relative; padding: 12px 0; transition: transform .7s var(--ease-move); will-change: transform; }
+.storm-hl { position: absolute; top: 12px; left: 0; right: 0; height: 20px; background: var(--code-line); box-shadow: inset 2px 0 0 var(--brand); transition: transform .24s var(--ease-out); }
+.storm-code ol { position: relative; counter-reset: ln; font: 12px/20px var(--mono); color: var(--code-text); white-space: pre; }
+.storm-code li { counter-increment: ln; padding-right: 16px; transition: color .25s var(--ease-out); }
+.storm-code li::before { content: counter(ln); display: inline-block; width: 52px; padding-right: 18px; text-align: right; color: var(--code-num); transition: color .25s var(--ease-out); }
+.storm-code li.is-on::before { color: var(--brand-ink); }
+.syn-kw { color: var(--syn-kw); }
+.syn-fn { color: var(--syn-fn); }
+.syn-type { color: var(--syn-type); }
+.syn-num { color: var(--syn-num); }
+.syn-const { color: var(--syn-const); }
+.syn-com { color: var(--syn-com); font-style: italic; }
+.syn-live { font-weight: 500; font-style: normal; color: var(--brand-ink); }
+.js .storm-card.reveal .storm-code li { opacity: 0; translate: 6px 0; transition: opacity .6s var(--ease-out), translate .8s var(--ease-enter), color .25s var(--ease-out); transition-delay: calc(.3s + var(--n, 0) * 18ms); }
+.js .storm-card.reveal.is-in .storm-code li { opacity: 1; translate: none; }
+
+/* Variant B: the storm as the last thing before the download sky. */
+.storm.is-last { padding-top: 140px; padding-bottom: 20px; }
+
+@media (max-width: 1199px) {
+  .storm-head { flex-direction: column; align-items: flex-start; gap: 18px; }
+}
+@media (max-width: 999px) {
+  .storm-card { grid-template-columns: 1fr; }
+  .storm-view { height: auto; aspect-ratio: 16 / 10; }
+  .storm-code { height: 300px; border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 767px) {
+  .storm { padding-top: 96px; }
+  .storm-head { margin-bottom: 28px; }
+  .storm-lede { font-size: 15px; line-height: 22px; }
+  .storm-card { border-radius: 20px; }
+  .storm-view { aspect-ratio: 4 / 5; }
+  .storm-code { height: 250px; }
+  .storm-code ol { font-size: 11px; line-height: 18px; }
+  .storm-hl { height: 18px; }
+  .storm-code li::before { width: 38px; padding-right: 12px; }
+  .storm-code-head { gap: 10px; padding: 0 10px 0 14px; }
+  .storm-run { display: none; }
+  .storm-stats { left: 14px; right: 14px; bottom: 12px; gap: 2px 14px; font-size: 11px; }
+  .storm-time { top: 14px; right: 14px; font-size: 11px; }
+  .storm-hint { top: auto; bottom: 64px; left: 12px; font-size: 11px; height: 28px; }
+  .storm-hint.is-gone { translate: 0 8px; }
+  .storm-bubble { font-size: 12px; line-height: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .storm-code-scroll, .storm-hl { transition: none; }
+}
