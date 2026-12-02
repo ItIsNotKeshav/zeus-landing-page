@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { defineConfig } from "vite";
-import { renderBrowser, version, formatDate, pillText } from "./src/releases.js";
+import { renderBrowser, version, formatDate, shortDate, pillText } from "./src/releases.js";
 
 const escapeHtml = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
@@ -20,7 +20,12 @@ function releaseNotes() {
         .replaceAll("%LATEST_VERSION%", version(latest.tag))
         .replaceAll("%LATEST_DATE%", formatDate(latest.date))
         .replaceAll("%LATEST_DATE_ISO%", latest.date)
-        .replaceAll("%RELEASE_COUNT%", String(releases.length));
+        .replaceAll("%RELEASE_COUNT%", String(releases.length))
+        // A named release's short date, e.g. %RELEASE_SHORT_DATE:v0.45.0% -> "2 Dec".
+        .replace(/%RELEASE_SHORT_DATE:(v[\w.-]+)%/g, (_, tag) => {
+          const release = releases.find((r) => r.tag === tag);
+          return release ? shortDate(release.date) : "soon";
+        });
     },
   };
 }
