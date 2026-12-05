@@ -1,8 +1,8 @@
 import { $, $$, reduced } from "./common.js";
 import { shape } from "./dither.js";
 import { ACCENTS, THEMES } from "./themes.js";
-import { REPO, fromApi, pillText, renderPane, renderRow, version } from "./releases.js";
-import HIGHLIGHTS from "./highlights.json";
+import { renderPane, renderRow } from "./releases.js";
+import { releasesReady } from "./live-release.js";
 
 const EASE_OUT = "cubic-bezier(.2, 0, 0, 1)";
 
@@ -357,36 +357,25 @@ function openFromHash() {
 addEventListener("hashchange", openFromHash);
 openFromHash();
 
-// Anything published since this page was built is fetched from GitHub and added on top.
+// Anything published since this page was built is added on top (live-release.js
+// asks GitHub once per visit and caches the answer; it also moves the version,
+// pill and download links along).
 async function freshReleases() {
-  try {
-    const response = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`, { headers: { Accept: "application/vnd.github+json" } });
-    if (!response.ok) return;
-    const known = new Set($$(".rb-row", rbList).map((node) => node.dataset.tag));
-    const fresh = (await response.json())
-      .filter((r) => !r.draft && r.published_at && !known.has(r.tag_name))
-      .map(fromApi)
-      .sort((a, b) => a.date.localeCompare(b.date));
-    if (!fresh.length) return;
-    for (const old of $$(".rb-latest:not(.is-beta), .rb-avatar.is-latest", rbList)) {
-      if (old.classList.contains("rb-avatar")) old.classList.remove("is-latest");
-      else old.remove();
-    }
-    fresh.forEach((release, i) => {
-      rbList.insertAdjacentHTML("afterbegin", renderRow(release, { latest: i === fresh.length - 1 }));
-      rbList.firstElementChild.classList.add("is-fresh");
-      rbPanes.insertAdjacentHTML("afterbegin", renderPane(release));
-    });
-    const newest = fresh[fresh.length - 1];
-    selectRelease(newest.tag);
-    for (const node of $$("[data-latest-version]")) node.textContent = version(newest.tag);
-    const pill = $("[data-latest-pill-text]");
-    if (pill) pill.textContent = pillText(newest, HIGHLIGHTS);
-    const count = $("[data-release-count]");
-    if (count) count.textContent = String($$(".rb-row", rbList).length);
-  } catch {
-    // Offline or rate-limited: the notes built into the page stand.
+  const known = new Set($$(".rb-row", rbList).map((node) => node.dataset.tag));
+  const fresh = (await releasesReady).filter((r) => !known.has(r.tag)).sort((a, b) => a.date.localeCompare(b.date));
+  if (!fresh.length) return;
+  for (const old of $$(".rb-latest:not(.is-beta), .rb-avatar.is-latest", rbList)) {
+    if (old.classList.contains("rb-avatar")) old.classList.remove("is-latest");
+    else old.remove();
   }
+  fresh.forEach((release, i) => {
+    rbList.insertAdjacentHTML("afterbegin", renderRow(release, { latest: i === fresh.length - 1 }));
+    rbList.firstElementChild.classList.add("is-fresh");
+    rbPanes.insertAdjacentHTML("afterbegin", renderPane(release));
+  });
+  selectRelease(fresh[fresh.length - 1].tag);
+  const count = $("[data-release-count]");
+  if (count) count.textContent = String($$(".rb-row", rbList).length);
 }
 new IntersectionObserver(
   (entries, observer) => {
