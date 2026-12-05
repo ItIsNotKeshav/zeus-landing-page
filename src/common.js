@@ -1,6 +1,7 @@
 // What both pages share: the nav, entrances, word-by-word headlines, the
 // dither fields, and the download composer.
 import { field, fbm, hash, smooth } from "./dither.js";
+import { latestReady } from "./live-release.js";
 
 export const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 export const $ = (selector, el = document) => el.querySelector(selector);
@@ -361,6 +362,7 @@ for (const composer of $$("[data-composer]")) {
       b.setAttribute("aria-checked", String(on));
       b.tabIndex = on ? 0 : -1;
     }
+    composer.dataset.os = os;
     link.href = p.href;
     note.innerHTML = p.note;
     if (animate && !reduced) note.animate([{ opacity: 0, transform: "translateY(4px)", filter: "blur(2px)" }, { opacity: 1, transform: "none", filter: "none" }], { duration: 280, easing: "cubic-bezier(.2,0,0,1)" });
@@ -398,6 +400,17 @@ for (const composer of $$("[data-composer]")) {
     setTimeout(() => choose(guess), 500);
   }).observe(composer);
 }
+
+// Once GitHub says which files the newest release has, Windows and macOS links
+// point at the installer itself instead of the release page.
+latestReady.then((latest) => {
+  if (!latest?.downloads) return;
+  for (const [os, url] of Object.entries(latest.downloads)) if (PLATFORMS[os]) PLATFORMS[os].href = url;
+  for (const composer of $$("[data-composer]")) {
+    const link = $("[data-composer-link]", composer);
+    if (link && PLATFORMS[composer.dataset.os]) link.href = PLATFORMS[composer.dataset.os].href;
+  }
+});
 
 // Figures count up when they arrive.
 const counters = new IntersectionObserver(
