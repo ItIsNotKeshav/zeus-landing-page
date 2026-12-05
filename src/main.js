@@ -243,7 +243,7 @@ const filmSound = $("[data-film-sound]");
 new IntersectionObserver(
   (entries) => {
     for (const entry of entries) {
-      if (entry.isIntersecting && !reduced) film.play().catch(() => {});
+      if (entry.isIntersecting && !reduced && !film.dataset.held) film.play().catch(() => {});
       else film.pause();
     }
   },
@@ -254,7 +254,10 @@ filmSound.addEventListener("click", () => {
   film.muted = !film.muted;
   filmSound.setAttribute("aria-pressed", String(!film.muted));
   filmSound.textContent = film.muted ? "Sound on" : "Sound off";
-  if (film.paused) film.play().catch(() => {});
+  if (film.paused) {
+    film.dataset.held = "";
+    film.play().catch(() => {});
+  }
 });
 
 // Everything else: point at a name to read what it does.
@@ -385,3 +388,120 @@ new IntersectionObserver(
   },
   { rootMargin: "60% 0px" },
 ).observe(rb);
+
+// ---------------------------------------------------------------------------
+// Intro: the lead sentence is lit from the start, the rest of the paragraph
+// lights up a word at a time as you read down, and the stack of windows below
+// fans apart with the scroll (eased toward where the scroll says it should be).
+const intro = $("[data-intro]");
+if (intro) {
+  const text = $("[data-lit]", intro);
+  const words = [];
+  const split = (node) => {
+    for (const child of [...node.childNodes]) {
+      if (child.nodeType === Node.ELEMENT_NODE) {
+        split(child);
+        continue;
+      }
+      const frag = document.createDocumentFragment();
+      for (const part of child.textContent.split(/(\s+)/)) {
+        if (!part) continue;
+        if (/^\s+$/.test(part)) {
+          frag.append(part);
+          continue;
+        }
+        const span = document.createElement("span");
+        span.className = "lw";
+        span.textContent = part;
+        frag.append(span);
+        if (!child.parentElement.closest("b")) words.push(span);
+      }
+      child.replaceWith(frag);
+    }
+  };
+  split(text);
+  const stage = $(".intro-stage", intro);
+  const stack = $("[data-stack]", intro);
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+  let spread = 0;
+  let want = 0;
+  let frame = 0;
+  let lit = -1;
+  const tick = () => {
+    frame = 0;
+    const vh = innerHeight;
+    const t = text.getBoundingClientRect();
+    const read = clamp((vh * 0.82 - t.top) / (t.height + vh * 0.3));
+    const count = reduced ? words.length : Math.round(read * words.length);
+    if (count !== lit) {
+      lit = count;
+      words.forEach((w, i) => w.classList.toggle("is-lit", i < count));
+    }
+    const s = stage.getBoundingClientRect();
+    want = reduced ? 0.6 : clamp((vh - s.top) / (vh + s.height * 0.5) * 1.35 - 0.15);
+    spread += (want - spread) * 0.12;
+    if (Math.abs(want - spread) < 0.001) spread = want;
+    stack.style.setProperty("--spread", spread.toFixed(4));
+    if (spread !== want) frame = requestAnimationFrame(tick);
+  };
+  const kick = () => frame || (frame = requestAnimationFrame(tick));
+  addEventListener("scroll", kick, { passive: true });
+  addEventListener("resize", kick);
+  tick();
+}
+
+// ---------------------------------------------------------------------------
+// New in: one item open at a time, its picture beside the list. While on
+// screen the list moves on by itself (a thin bar fills under the open item),
+// holding while pointed at; once you pick an item it stays where you put it.
+const tabs = $("[data-tabs]");
+if (tabs) {
+  const items = $$(".tab-list li", tabs);
+  const shots = $$(".tab-shots img", tabs);
+  let at = 0;
+  const open = (i) => {
+    at = (i + items.length) % items.length;
+    items.forEach((li, j) => {
+      const on = j === at;
+      li.classList.toggle("is-open", on);
+      $(".tab-head", li).setAttribute("aria-expanded", String(on));
+    });
+    shots.forEach((img, j) => img.classList.toggle("is-on", j === at));
+  };
+  items.forEach((li, i) => {
+    $(".tab-head", li).addEventListener("click", () => {
+      tabs.classList.remove("is-auto");
+      open(i);
+    });
+    $(".tab-progress i", li).addEventListener("animationend", () => tabs.classList.contains("is-auto") && open(at + 1));
+  });
+  if (!reduced) {
+    tabs.classList.add("is-auto", "is-held");
+    new IntersectionObserver(([entry]) => tabs.classList.toggle("is-held", !entry.isIntersecting), { threshold: 0.4 }).observe(tabs);
+    const list = $(".tab-list", tabs);
+    list.addEventListener("mouseenter", () => tabs.classList.add("is-hover"));
+    list.addEventListener("mouseleave", () => tabs.classList.remove("is-hover"));
+  }
+}
+
+// Tour: pause and play beside the sound switch. A pause you chose sticks, so
+// scrolling back past the film does not start it again.
+const filmPlay = $("[data-film-play]");
+if (filmPlay) {
+  const sync = () => {
+    filmPlay.classList.toggle("is-paused", film.paused);
+    filmPlay.setAttribute("aria-label", film.paused ? "Play the tour" : "Pause the tour");
+  };
+  film.addEventListener("play", sync);
+  film.addEventListener("pause", sync);
+  filmPlay.addEventListener("click", () => {
+    if (film.paused) {
+      film.dataset.held = "";
+      film.play().catch(() => {});
+    } else {
+      film.dataset.held = "1";
+      film.pause();
+    }
+  });
+  sync();
+}

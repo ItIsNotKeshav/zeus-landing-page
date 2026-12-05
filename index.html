@@ -32,6 +32,7 @@
     <symbol id="bolt" viewBox="0 0 12 14"><path d="M7.2.6 1.4 8h4l-1 5.4L10.6 6h-4z" fill="currentColor"/></symbol>
     <symbol id="arrow-r" viewBox="0 0 16 16"><path d="M3 8h9.5M8.5 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="arrow-ne" viewBox="0 0 16 16"><path d="M5 11l6-6M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="chevron" viewBox="0 0 16 16"><path d="M6 3.5 10.5 8 6 12.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></symbol>
     <symbol id="check" viewBox="0 0 16 16"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   </svg>
 
@@ -97,6 +98,20 @@
           </div>
         </div>
         <div class="hero-falloff" aria-hidden="true"><canvas data-field="falloff"></canvas></div>
+      </div>
+    </section>
+
+    <!-- What Zeus is, in one paragraph that lights up as you read down, over a
+         tilted stack of app windows that fan apart with the scroll. -->
+    <section class="intro" aria-labelledby="intro-text" data-intro>
+      <p class="intro-text" id="intro-text" data-lit><b>Zeus is WhatsApp, rebuilt as a real desktop app.</b> There is no browser tab underneath: every chat, call and sticker is drawn by Zeus itself, in Rust. So it opens in a blink, stays light on memory, and waits in your tray when you close the window.</p>
+      <div class="intro-stage reveal">
+        <canvas data-field="grid" aria-hidden="true"></canvas>
+        <div class="intro-stack" data-stack aria-hidden="true">
+          <figure style="--l:0"><img src="/img/themes/catppuccin-dark.webp" data-dark="/img/themes/catppuccin-dark.webp" data-light="/img/themes/catppuccin-light.webp" alt="" width="1600" height="936" loading="lazy" decoding="async"></figure>
+          <figure style="--l:1"><img src="/img/themes/messages-dark.webp" data-dark="/img/themes/messages-dark.webp" data-light="/img/themes/messages-light.webp" alt="" width="1600" height="936" loading="lazy" decoding="async"></figure>
+          <figure style="--l:2"><img src="/img/themes/zeus-dark.webp" data-dark="/img/themes/zeus-dark.webp" data-light="/img/themes/zeus-light.webp" alt="" width="1600" height="936" loading="lazy" decoding="async"></figure>
+        </div>
       </div>
     </section>
 
@@ -268,15 +283,35 @@
         </div>
         <p class="reveal" style="--i:2">Zeus 0.44 opens PDFs right where they arrive, lets you choose the camera calls use, searches a chat beside it, and wears a new bolt Z icon. It updates itself, so it may already be on your computer.</p>
       </div>
-      <div class="shipped-stage reveal">
+      <div class="shipped-stage reveal" data-tabs>
         <canvas data-field="grid" aria-hidden="true"></canvas>
         <span class="stage-pill is-static"><svg class="pill-bolt" aria-hidden="true"><use href="#bolt-z"/></svg><b>Zeus 0.44.1</b><span class="mono">released 25 Nov</span></span>
-        <ul class="shots">
-          <li><img src="/img/soon/pdf.webp" alt="A PDF open in Zeus's own reader over the chat, at its first page" width="1280" height="800" loading="lazy" decoding="async"><p><b>A PDF reader built in.</b> Page through, zoom and search, then send it back to its message.</p></li>
-          <li><img src="/img/soon/camera.webp" alt="Settings, Calls and voice, with a camera picked and its live preview open" width="1280" height="800" loading="lazy" decoding="async"><p><b>Pick your camera.</b> Check it in a live preview first. Nothing is recorded.</p></li>
-          <li><img src="/img/soon/search.webp" alt="Searching a chat for rocket, the results in a frosted card beside the chat" width="1280" height="800" loading="lazy" decoding="async"><p><b>Search beside the chat.</b> Results open in the info card, the conversation stays in view.</p></li>
-          <li><img src="/img/soon/icons.webp" alt="The app icon picker: fourteen bolt Z icons on glass tiles" width="1280" height="800" loading="lazy" decoding="async"><p><b>A new icon.</b> One bolt Z mark, sharp down to the tray.</p></li>
-        </ul>
+        <div class="tabs">
+          <ol class="tab-list">
+            <li class="is-open">
+              <button type="button" class="tab-head" id="tab-pdf" aria-expanded="true" aria-controls="tab-pdf-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>A PDF reader built in.</span></button>
+              <div class="tab-panel" id="tab-pdf-panel" role="region" aria-labelledby="tab-pdf"><div class="tab-inner"><p>Page through, zoom and search, then send it back to its message.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+            </li>
+            <li>
+              <button type="button" class="tab-head" id="tab-camera" aria-expanded="false" aria-controls="tab-camera-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>Pick your camera.</span></button>
+              <div class="tab-panel" id="tab-camera-panel" role="region" aria-labelledby="tab-camera"><div class="tab-inner"><p>Check it in a live preview first. Nothing is recorded.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+            </li>
+            <li>
+              <button type="button" class="tab-head" id="tab-search" aria-expanded="false" aria-controls="tab-search-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>Search beside the chat.</span></button>
+              <div class="tab-panel" id="tab-search-panel" role="region" aria-labelledby="tab-search"><div class="tab-inner"><p>Results open in the info card, the conversation stays in view.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+            </li>
+            <li>
+              <button type="button" class="tab-head" id="tab-icons" aria-expanded="false" aria-controls="tab-icons-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>A new icon.</span></button>
+              <div class="tab-panel" id="tab-icons-panel" role="region" aria-labelledby="tab-icons"><div class="tab-inner"><p>One bolt Z mark, sharp down to the tray.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+            </li>
+          </ol>
+          <div class="tab-shots">
+            <img src="/img/soon/pdf.webp" alt="A PDF open in Zeus's own reader over the chat, at its first page" width="1280" height="800" loading="lazy" decoding="async" class="is-on">
+            <img src="/img/soon/camera.webp" alt="Settings, Calls and voice, with a camera picked and its live preview open" width="1280" height="800" loading="lazy" decoding="async">
+            <img src="/img/soon/search.webp" alt="Searching a chat for rocket, the results in a frosted card beside the chat" width="1280" height="800" loading="lazy" decoding="async">
+            <img src="/img/soon/icons.webp" alt="The app icon picker: fourteen bolt Z icons on glass tiles" width="1280" height="800" loading="lazy" decoding="async">
+          </div>
+        </div>
       </div>
     </section>
 
@@ -297,9 +332,9 @@
         <canvas data-field="grid" aria-hidden="true"></canvas>
         <span class="stage-pill is-static"><i class="live" aria-hidden="true"></i><b>On a call</b><span class="mono">Launch Squad · 5 people · 12:04</span></span>
         <div class="call-cards" data-call-cards>
-          <figure><img src="/img/call-voice.webp" alt="A voice call in Zeus with Luna Starling, three minutes in" width="960" height="960" loading="lazy"><figcaption class="mono">Voice</figcaption></figure>
-          <figure class="is-mid"><img src="/img/call-group.webp" alt="A group video call in Zeus with five people" width="960" height="960" loading="lazy"><figcaption class="mono">Group video</figcaption></figure>
-          <figure><img src="/img/call-video.webp" alt="A one-to-one video call in Zeus, the other person's camera filling the window" width="960" height="960" loading="lazy"><figcaption class="mono">Video</figcaption></figure>
+          <figure><img src="/img/call-voice.webp" alt="A voice call in Zeus with Luna Starling, three minutes in" width="960" height="960" loading="lazy"></figure>
+          <figure class="is-mid"><img src="/img/call-group.webp" alt="A group video call in Zeus with five people" width="960" height="960" loading="lazy"></figure>
+          <figure><img src="/img/call-video.webp" alt="A one-to-one video call in Zeus, the other person's camera filling the window" width="960" height="960" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -314,7 +349,7 @@
             <source src="/video/zeus-launch.webm" type="video/webm">
             <source src="/video/zeus-launch.mp4" type="video/mp4">
           </video>
-          <button type="button" class="mini tour-sound" data-film-sound aria-pressed="false">Sound on</button>
+          <div class="tour-controls"><button type="button" class="mini tour-play" data-film-play aria-label="Pause the tour"><svg class="i-pause" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><rect x="2.5" y="2" width="2.4" height="8" rx=".8" fill="currentColor"/><rect x="7.1" y="2" width="2.4" height="8" rx=".8" fill="currentColor"/></svg><svg class="i-play" width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M3.5 2.2v7.6a.6.6 0 0 0 .9.5l6-3.8a.6.6 0 0 0 0-1L4.4 1.7a.6.6 0 0 0-.9.5z" fill="currentColor"/></svg></button><button type="button" class="mini tour-sound" data-film-sound aria-pressed="false">Sound on</button></div>
         </div>
       </div>
       <p class="tour-credit mono">Recorded from the app's own demo with a made-up cast. Music: Sascha Ende (<a href="https://ende.app">ende.app</a>), <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
@@ -322,6 +357,16 @@
 
     <section class="more" id="features" aria-labelledby="more-title">
       <h2 class="section-title reveal" id="more-title"><span>Everything <em>else</em>, too.</span></h2>
+      <ul class="perks reveal" data-perks>
+        <li style="--i:0"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 9h17"/><circle cx="6.5" cy="7" r=".6" fill="currentColor"/><circle cx="8.6" cy="7" r=".6" fill="currentColor"/><path d="m10 12.5-2 2 2 2M14 12.5l2 2-2 2"/></svg><b>Native</b><span>Written in Rust, with no browser underneath.</span></li>
+        <li style="--i:1"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><path d="M17 3.5v3.5h3.5"/></svg><b>Light</b><span>One process, a fraction of WhatsApp Web's memory.</span></li>
+        <li style="--i:2"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6v12a3 3 0 1 0 3-3H6a3 3 0 1 0 3 3V6a3 3 0 1 0-3 3h12a3 3 0 1 0-3-3"/></svg><b>Keyboard first</b><span>Search, switch, reply and record without the mouse.</span></li>
+        <li style="--i:3"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13.5 6.2 6A2 2 0 0 1 8.1 4.5h7.8a2 2 0 0 1 1.9 1.5l2.2 7.5V18a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18z"/><path d="M4 13.5h4.5l1 2h5l1-2H20"/></svg><b>In your tray</b><span>Close the window and stay linked, unread count and all.</span></li>
+        <li style="--i:4"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3.5" width="9" height="15" rx="2"/><path d="M15.5 7.5H18a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-.5"/><path d="M7.5 15.5h2"/></svg><b>Several numbers</b><span>Link more than one and switch from the bar.</span></li>
+        <li style="--i:5"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2"/></svg><b>Kept on this computer</b><span>Your archive is encrypted and stays local.</span></li>
+        <li style="--i:6"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5v17"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor" stroke="none" opacity=".9"/></svg><b>Nine themes</b><span>Light or Dark, with an accent of your own.</span></li>
+        <li style="--i:7"><svg class="perk-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19.5 12a7.5 7.5 0 0 1-13 5.1"/><path d="M4.5 12a7.5 7.5 0 0 1 13-5.1"/><path d="M17.5 3.5v3.4h-3.4M6.5 20.5v-3.4h3.4"/></svg><b>Updates itself</b><span>New releases arrive and install themselves.</span></li>
+      </ul>
       <div class="more-cols">
         <div class="reveal" style="--i:0">
           <h3 class="col-head">CHATS</h3>
@@ -419,6 +464,7 @@
       <div class="get-field" aria-hidden="true"><canvas data-field="planet"></canvas></div>
       <div class="get-scrim" aria-hidden="true"></div>
       <div class="get-head reveal">
+        <img class="get-icon" src="/apple-touch-icon.png" alt="" width="180" height="180" loading="lazy" decoding="async">
         <span class="chip">FREE · MIT LICENCE</span>
         <h2 id="get-title">Get <em>Zeus</em> <span data-latest-version>%LATEST_VERSION%</span>.</h2>
       </div>
