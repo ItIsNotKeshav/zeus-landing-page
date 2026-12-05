@@ -275,41 +275,41 @@
     </section>
 
     <!-- What the latest release brought, as four pictures on a dotted stage. -->
-    <section class="shipped" aria-labelledby="shipped-title">
+    <section class="shipped" id="new" aria-labelledby="shipped-title">
       <div class="shipped-head">
         <div class="shipped-lead reveal">
-          <span class="chip">NEW IN 0.44</span>
-          <h2 id="shipped-title"><span>Reads your <em>PDFs</em>.</span><span>Picks your camera.</span></h2>
+          <span class="chip">NEW IN 0.45</span>
+          <h2 id="shipped-title"><span>Stickers you <em>make</em>.</span><span>PDFs you can read.</span></h2>
         </div>
-        <p class="reveal" style="--i:2">Zeus 0.44 opens PDFs right where they arrive, lets you choose the camera calls use, searches a chat beside it, and wears a new bolt Z icon. It updates itself, so it may already be on your computer.</p>
+        <p class="reveal" style="--i:2">Zeus 0.45 makes stickers from your photos, GIFs and video clips, plays the ones that come with sound, and brings your chat lists over from your phone. It updates itself, so it may already be on your computer.</p>
       </div>
       <div class="shipped-stage reveal" data-tabs>
         <canvas data-field="grid" aria-hidden="true"></canvas>
-        <span class="stage-pill is-static"><svg class="pill-bolt" aria-hidden="true"><use href="#bolt-z"/></svg><b>Zeus 0.44.1</b><span class="mono">released 25 Nov</span></span>
+        <span class="stage-pill is-static"><svg class="pill-bolt" aria-hidden="true"><use href="#bolt-z"/></svg><b>Zeus 0.45.0</b><span class="mono">released 3 Dec</span></span>
         <div class="tabs">
           <ol class="tab-list">
             <li class="is-open">
-              <button type="button" class="tab-head" id="tab-pdf" aria-expanded="true" aria-controls="tab-pdf-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>A PDF reader built in.</span></button>
-              <div class="tab-panel" id="tab-pdf-panel" role="region" aria-labelledby="tab-pdf"><div class="tab-inner"><p>Page through, zoom and search, then send it back to its message.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+              <button type="button" class="tab-head" id="tab-stickers" aria-expanded="true" aria-controls="tab-stickers-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>Make your own stickers.</span><span class="tab-tag mono">0.45</span></button>
+              <div class="tab-panel" id="tab-stickers-panel" role="region" aria-labelledby="tab-stickers"><div class="tab-inner"><p>Turn a photo, GIF or video clip into a sticker. Trim it, size it, and keep its sound or add your own.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
             </li>
             <li>
-              <button type="button" class="tab-head" id="tab-camera" aria-expanded="false" aria-controls="tab-camera-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>Pick your camera.</span></button>
-              <div class="tab-panel" id="tab-camera-panel" role="region" aria-labelledby="tab-camera"><div class="tab-inner"><p>Check it in a live preview first. Nothing is recorded.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+              <button type="button" class="tab-head" id="tab-sound" aria-expanded="false" aria-controls="tab-sound-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>Stickers with sound.</span><span class="tab-tag mono">0.45</span></button>
+              <div class="tab-panel" id="tab-sound-panel" role="region" aria-labelledby="tab-sound"><div class="tab-inner"><p>Sound stickers play right in the chat, with a small speaker to mute them.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
             </li>
             <li>
-              <button type="button" class="tab-head" id="tab-search" aria-expanded="false" aria-controls="tab-search-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>Search beside the chat.</span></button>
-              <div class="tab-panel" id="tab-search-panel" role="region" aria-labelledby="tab-search"><div class="tab-inner"><p>Results open in the info card, the conversation stays in view.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+              <button type="button" class="tab-head" id="tab-pdf" aria-expanded="false" aria-controls="tab-pdf-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>A PDF reader built in.</span><span class="tab-tag mono">0.44</span></button>
+              <div class="tab-panel" id="tab-pdf-panel" role="region" aria-labelledby="tab-pdf"><div class="tab-inner"><p>PDFs open where they arrive. Page through, zoom and search them without leaving the chat.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
             </li>
             <li>
-              <button type="button" class="tab-head" id="tab-icons" aria-expanded="false" aria-controls="tab-icons-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>A new icon.</span></button>
-              <div class="tab-panel" id="tab-icons-panel" role="region" aria-labelledby="tab-icons"><div class="tab-inner"><p>One bolt Z mark, sharp down to the tray.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
+              <button type="button" class="tab-head" id="tab-split" aria-expanded="false" aria-controls="tab-split-panel"><svg class="tab-chevron" width="16" height="16" aria-hidden="true"><use href="#chevron"/></svg><span>Two chats side by side.</span><span class="tab-tag mono">LAB</span></button>
+              <div class="tab-panel" id="tab-split-panel" role="region" aria-labelledby="tab-split"><div class="tab-inner"><p>Read one chat while you answer another. Turn it on in Settings, under Experimental.</p><span class="tab-progress" aria-hidden="true"><i></i></span></div></div>
             </li>
           </ol>
           <div class="tab-shots">
-            <img src="/img/soon/pdf.webp" alt="A PDF open in Zeus's own reader over the chat, at its first page" width="1280" height="800" loading="lazy" decoding="async" class="is-on">
-            <img src="/img/soon/camera.webp" alt="Settings, Calls and voice, with a camera picked and its live preview open" width="1280" height="800" loading="lazy" decoding="async">
-            <img src="/img/soon/search.webp" alt="Searching a chat for rocket, the results in a frosted card beside the chat" width="1280" height="800" loading="lazy" decoding="async">
-            <img src="/img/soon/icons.webp" alt="The app icon picker: fourteen bolt Z icons on glass tiles" width="1280" height="800" loading="lazy" decoding="async">
+            <img src="/img/new/sticker-maker-dark.webp" data-dark="/img/new/sticker-maker-dark.webp" data-light="/img/new/sticker-maker-light.webp" alt="The sticker maker: a frog sticker cut from a video clip, with its trim bar and sound options" width="1248" height="780" loading="lazy" decoding="async" class="is-on">
+            <img src="/img/new/sound-sticker-dark.webp" data-dark="/img/new/sound-sticker-dark.webp" data-light="/img/new/sound-sticker-light.webp" alt="A chat with an astronaut sound sticker and its speaker badge" width="1248" height="780" loading="lazy" decoding="async">
+            <img src="/img/new/pdf-reader-dark.webp" data-dark="/img/new/pdf-reader-dark.webp" data-light="/img/new/pdf-reader-light.webp" alt="A PDF open in Zeus's own reader, a search for pump highlighted on the page" width="1248" height="780" loading="lazy" decoding="async">
+            <img src="/img/two-split.webp" alt="Two chats open side by side in Zeus" width="1920" height="1200" loading="lazy" decoding="async">
           </div>
         </div>
       </div>
