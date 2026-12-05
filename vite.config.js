@@ -33,6 +33,7 @@ export default defineConfig({
       input: {
         main: fileURLToPath(new URL("./index.html", import.meta.url)),
         download: fileURLToPath(new URL("./download.html", import.meta.url)),
+        notFound: fileURLToPath(new URL("./404.html", import.meta.url)),
       },
     },
   },

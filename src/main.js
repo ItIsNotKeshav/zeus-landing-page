@@ -74,8 +74,28 @@ function pick() {
       .catch(() => {})
       .then(() => {
         if (want !== picked) return;
-        still.src = next;
-        if (!reduced) still.animate([{ opacity: 0.3, filter: "blur(3px)" }, { opacity: 1, filter: "none" }], { duration: 320, easing: EASE_OUT });
+        // Cross-fade: the new still settles in over the old, then takes its place.
+        const shown = $("[data-theme-still]");
+        if (reduced) {
+          shown.src = next;
+          return;
+        }
+        for (const stale of $$(".theme-shot img.is-next")) stale.remove();
+        const incoming = shown.cloneNode();
+        incoming.removeAttribute("data-theme-still");
+        incoming.classList.add("is-next");
+        incoming.src = next;
+        shown.after(incoming);
+        requestAnimationFrame(() => requestAnimationFrame(() => incoming.classList.add("is-in")));
+        incoming.addEventListener(
+          "transitionend",
+          (event) => {
+            if (event.propertyName !== "opacity" || !incoming.isConnected) return;
+            shown.src = next;
+            shown.decode().catch(() => {}).then(() => incoming.remove());
+          },
+          { once: false },
+        );
       });
   }
 }
