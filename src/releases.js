@@ -21,7 +21,10 @@ function inline(text) {
     .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, (_, lead, url) => {
       const label = url.replace(/^https:\/\/github\.com\/ItIsNotKeshav\/Zeus\//, "").replace(/^https?:\/\//, "");
       return `${lead}<a href="${url}">${label}</a>`;
-    });
+    })
+    // Credits mention people as plain @logins (GitHub lists them as the release's
+    // contributors from those); link each to its profile here too.
+    .replace(/(^|[\s(])@([A-Za-z0-9](?:[A-Za-z0-9-]{0,38}))(?=[\s).,;:!?]|$)/g, '$1<a href="https://github.com/$2">@$2</a>');
   return out.replace(/\u0000(\d+)\u0000/g, (_, i) => codes[Number(i)]);
 }
 
